@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .blob-cont {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: #a855f7; /* Purple */
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: #ec4899; /* Pink */
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 400px;
+            height: 400px;
+            background: #3b82f6; /* Blue */
+        }
+
+        /* Custom scrollbar hide */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4 md:p-8">
+
+    <!-- Main Container -->
+    <div class="relative w-full max-w-7xl bg-white rounded-[40px] shadow-2xl overflow-hidden min-h-[85vh] flex flex-col md:flex-row">
+        
+        <!-- Background Blobs -->
+        <div class="blob-cont pointer-events-none">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <!-- Header / Navigation -->
+        <header class="absolute top-0 w-full px-8 py-6 z-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-400 to-pink-500 flex items-center justify-center text-white font-bold">D</div>
+                <span class="text-xl font-bold text-gray-800 tracking-tight">Diz<span class="text-orange-500">Me</span></span>
+            </div>
+
+            <nav class="hidden md:flex gap-8 text-sm font-medium text-gray-500">
+                <a href="#" class="text-orange-500 hover:text-orange-600 transition">Home</a>
+                <a href="#" class="hover:text-gray-800 transition">About</a>
+                <a href="#" class="hover:text-gray-800 transition">Portfolio</a>
+                <a href="#" class="hover:text-gray-800 transition">Service</a>
+                <a href="#" class="hover:text-gray-800 transition">Blog</a>
+                <a href="#" class="hover:text-gray-800 transition">Contact</a>
+            </nav>
+
+            <button class="hidden md:flex items-center gap-2 border border-orange-200 text-orange-500 px-5 py-2 rounded-full hover:bg-orange-50 transition text-sm font-medium">
+                Download CV <i class="fa-solid fa-arrow-down"></i>
+            </button>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </header>
+
+        <!-- Hero Content Grid -->
+        <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 h-full pt-24 md:pt-0">
